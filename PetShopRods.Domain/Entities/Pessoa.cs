@@ -7,11 +7,9 @@ namespace PetShopRods.Domain.Entities;
 
 public class Pessoa : EntidadeBase
 {
-    [Required]
-    public string Nome { get; set; } = string.Empty;
-    [Required]
-    public string Cpf { get; set; } = string.Empty;
 
+    public string Nome { get; set; } = string.Empty;
+    public string Cpf { get; set; } = string.Empty;
     [DataType(DataType.Date)]
     public DateOnly DataNascimento { get; set; }
     public Sexo? Sexo { get; set; }
