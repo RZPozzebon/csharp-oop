@@ -100,7 +100,8 @@ namespace PetShopRods.Migrations
                         .HasColumnType("integer");
 
                     b.Property<decimal>("Salario")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<int>("TipoContrato")
                         .HasColumnType("integer");
@@ -154,6 +155,9 @@ namespace PetShopRods.Migrations
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Cpf")
+                        .IsUnique();
 
                     b.ToTable("Pessoa");
                 });
@@ -222,23 +226,16 @@ namespace PetShopRods.Migrations
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("FormaPagametoId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("IdFormaPagamento")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FormaPagametoId");
 
                     b.ToTable("Produto");
                 });
@@ -260,25 +257,18 @@ namespace PetShopRods.Migrations
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("FormaPagametoId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("IdFormaPagamento")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateOnly?>("TempoServico")
-                        .HasColumnType("date");
+                    b.Property<TimeSpan?>("TempoServico")
+                        .HasColumnType("interval");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FormaPagametoId");
 
                     b.ToTable("Servico");
                 });
@@ -314,28 +304,6 @@ namespace PetShopRods.Migrations
                         .IsRequired();
 
                     b.Navigation("Cliente");
-                });
-
-            modelBuilder.Entity("PetShopRods.Domain.Entities.Produto", b =>
-                {
-                    b.HasOne("PetShopRods.Domain.Entities.FormaPagamento", "FormaPagameto")
-                        .WithMany()
-                        .HasForeignKey("FormaPagametoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("FormaPagameto");
-                });
-
-            modelBuilder.Entity("PetShopRods.Domain.Entities.Servico", b =>
-                {
-                    b.HasOne("PetShopRods.Domain.Entities.FormaPagamento", "FormaPagameto")
-                        .WithMany()
-                        .HasForeignKey("FormaPagametoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("FormaPagameto");
                 });
 
             modelBuilder.Entity("PetShopRods.Domain.Entities.Pessoa", b =>

@@ -7,6 +7,13 @@ public class AppDataContext : DbContext
 {
     public AppDataContext(DbContextOptions<AppDataContext> options) : base(options) { }
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Produto>().Property(p => p.Valor).HasPrecision(10, 2);
+        modelBuilder.Entity<Servico>().Property(s => s.Valor).HasPrecision(10, 2);
+        modelBuilder.Entity<Funcionario>().Property(f => f.Salario).HasPrecision(10, 2);
+        modelBuilder.Entity<Pessoa>().HasIndex(p => p.Cpf).IsUnique();
+    }
     public DbSet<Pessoa> Pessoa { get; set; }
     public DbSet<Cliente> Cliente { get; set; }
     public DbSet<Funcionario> Funcionario { get; set; }

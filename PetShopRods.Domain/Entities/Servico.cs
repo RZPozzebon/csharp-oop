@@ -5,10 +5,10 @@ namespace PetShopRods.Domain.Entities;
 
 public class Servico : EntidadeBase
 {
-    public required string Nome { get; set; }
+    public string Nome { get; set; } = String.Empty;
     public decimal Valor { get; set; }
     [DataType(DataType.Time)]
-    public DateOnly? TempoServico { get; set; }
-    public int IdFormaPagamento { get; set; }
-    public FormaPagamento FormaPagameto { get; set; } = null!;
+    public TimeSpan? TempoServico { get; set; }
+    // public int IdFormaPagamento { get; set; }
+    // public FormaPagamento FormaPagamento { get; set; } = null!;
 }
