@@ -1,0 +1,31 @@
+/* wwwroot/css/variaveis.css */
+:root {
+  --pet-primary: #14B8C4;
+  --pet-primary-dark: #0B7F8C;
+  --pet-text: #0B6F7A;
+  --pet-accent: #F6A04D;
+  --pet-primary-light: #E6F7F8;
+  --pet-cream: #FFF3E6;
+  --pet-white: #FFFFFF;
+}
+
+/* Exemplos de uso */
+.sidebar-menu .nav-link { color: var(--pet-text); }
+.sidebar-menu .nav-link:hover { background: var(--pet-primary-light); }
+.sidebar-menu .nav-link.active { background: var(--pet-primary); color: var(--pet-white); }
+
+.btn-pet {
+  background: var(--pet-primary);
+  border-color: var(--pet-primary);
+  color: var(--pet-white);
+}
+.btn-pet:hover {
+  background: var(--pet-primary-dark);
+  border-color: var(--pet-primary-dark);
+}
+
+.btn-pet-accent {
+  background: var(--pet-accent);
+  border-color: var(--pet-accent);
+  color: var(--pet-white);
+}
