@@ -10,7 +10,6 @@ public class Pessoa : EntidadeBase
 
     public string Nome { get; set; } = string.Empty;
     public string Cpf { get; set; } = string.Empty;
-    [DataType(DataType.Date)]
     public DateOnly DataNascimento { get; set; }
     public Sexo? Sexo { get; set; }
     public string? Telefone { get; set; }
