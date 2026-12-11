@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PetShopRods.Migrations
+namespace PetShopRods.Data.Migrations
 {
     /// <inheritdoc />
     public partial class AjusteModelo2 : Migration

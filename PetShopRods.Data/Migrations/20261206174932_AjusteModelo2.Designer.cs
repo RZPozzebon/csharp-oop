@@ -5,15 +5,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using PetShopRods.Context;
+using PetShopRods.Data.Context;
 
 #nullable disable
 
-namespace PetShopRods.Migrations
+namespace PetShopRods.Data.Migrations
 {
     [DbContext(typeof(AppDataContext))]
-    [Migration("20261209230100_DataNascimentoDateOnly")]
-    partial class DataNascimentoDateOnly
+    [Migration("20261206174932_AjusteModelo2")]
+    partial class AjusteModelo2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

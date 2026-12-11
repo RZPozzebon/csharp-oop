@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
-using PetShopRods.Context;
+﻿using Microsoft.EntityFrameworkCore;
+using PetShopRods.Data.Context;
 
 var builder = WebApplication.CreateBuilder(args);
 
