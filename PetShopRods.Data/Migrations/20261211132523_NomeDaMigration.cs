@@ -2,10 +2,10 @@
 
 #nullable disable
 
-namespace PetShopRods.Migrations
+namespace PetShopRods.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class DataNascimentoDateOnly : Migration
+    public partial class NomeDaMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

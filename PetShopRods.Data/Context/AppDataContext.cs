@@ -1,7 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PetShopRods.Domain.Entities;
 
-namespace PetShopRods.Context;
+namespace PetShopRods.Data.Context;
 
 public class AppDataContext : DbContext
 {
