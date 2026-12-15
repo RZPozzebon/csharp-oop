@@ -1,0 +1,9 @@
+h1 {
+    text-align: center;
+    color: var(--pet-text);
+    padding-top: 15px;
+}
+
+.btn-adicionar {
+    padding-left: 20px;
+}
