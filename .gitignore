@@ -391,6 +391,7 @@ FodyWeavers.xsd
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
+docs/
 
 # Local History for Visual Studio Code
 .history/
@@ -480,3 +481,17 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# ---------------------------------------------------------------
+# Segredos e configuração local: NUNCA versionar
+# Use User Secrets (dev) ou variáveis de ambiente (produção). Veja docs/configuracao-e-segredos.md
+# ---------------------------------------------------------------
+appsettings.json
+appsettings.*.json
+!appsettings.Development.json
+!appsettings.example.json
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.key

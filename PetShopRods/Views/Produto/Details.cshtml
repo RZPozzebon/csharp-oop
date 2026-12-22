@@ -1,48 +1,35 @@
-@model PetShopRods.Domain.Entities.Produto
+@model ProdutoViewModel
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes do produto";
 }
 
-<h1>Details</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/produto.css">
+}
 
-<div>
-    <h4>Produto</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nome)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nome)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Valor)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Valor)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ativo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ativo)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CriadoEm)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CriadoEm)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AtualizadoEm)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AtualizadoEm)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+<h1>Detalhes do produto</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Nome</dt>
+            <dd class="col-sm-8">@Model.Nome</dd>
+
+            <dt class="col-sm-4">Valor</dt>
+            <dd class="col-sm-8">@Model.ValorFormatado</dd>
+
+            <dt class="col-sm-4">Situação</dt>
+            <dd class="col-sm-8">@Model.Situacao</dd>
+
+            <dt class="col-sm-4">Criado em</dt>
+            <dd class="col-sm-8">@Model.CriadoEmFormatado</dd>
+
+            <dt class="col-sm-4">Atualizado em</dt>
+            <dd class="col-sm-8">@Model.AtualizadoEmFormatado</dd>
+        </dl>
+
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+    </div>
 </div>

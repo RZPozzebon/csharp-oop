@@ -1,157 +1,123 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using PetShopRods.Data.Context;
-using PetShopRods.Domain.Entities;
+using PetShopRods.Domain.Exceptions;
+using PetShopRods.Domain.Interfaces;
+using PetShopRods.Mappers;
+using PetShopRods.ViewModels;
 
-namespace PetShopRods.Controllers
+namespace PetShopRods.Controllers;
+
+/// <summary>
+/// Camada Web: recebe a requisição, chama o serviço e escolhe a tela.
+/// Não tem regra de negócio e não conhece o DbContext.
+/// </summary>
+public class ProdutoController : Controller
 {
-    public class ProdutoController : Controller
+    private readonly IProdutoService _service;
+
+    public ProdutoController(IProdutoService service)
     {
-        private readonly AppDataContext _context;
+        _service = service;
+    }
 
-        public ProdutoController(AppDataContext context)
+    // GET: /Produto
+    public async Task<IActionResult> Index()
+    {
+        var produtos = await _service.ListarAsync();
+        return View(produtos.Select(p => p.ToViewModel()).ToList());
+    }
+
+    // GET: /Produto/Details/5
+    public async Task<IActionResult> Details(int id)
+    {
+        var produto = await _service.ObterPorIdAsync(id);
+        if (produto is null)
+            return NotFound();
+
+        return View(produto.ToViewModel());
+    }
+
+    // GET: /Produto/Create
+    public IActionResult Create()
+    {
+        return View(new ProdutoFormViewModel());
+    }
+
+    // POST: /Produto/Create
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(ProdutoFormViewModel form)
+    {
+        if (!ModelState.IsValid)
+            return View(form);
+
+        try
         {
-            _context = context;
+            await _service.CriarAsync(form.ToEntity());
+        }
+        catch (RegraDeNegocioException ex)
+        {
+            // Erro de regra de negócio: volta para o formulário mostrando a mensagem.
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return View(form);
         }
 
-        // GET: Produto
-        public async Task<IActionResult> Index()
+        TempData["Sucesso"] = "Produto cadastrado com sucesso.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET: /Produto/Edit/5
+    public async Task<IActionResult> Edit(int id)
+    {
+        var produto = await _service.ObterPorIdAsync(id);
+        if (produto is null)
+            return NotFound();
+
+        return View(produto.ToFormViewModel());
+    }
+
+    // POST: /Produto/Edit/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, ProdutoFormViewModel form)
+    {
+        if (id != form.Id)
+            return BadRequest();
+
+        if (!ModelState.IsValid)
+            return View(form);
+
+        try
         {
-            return View(await _context.Produto.ToListAsync());
+            await _service.AtualizarAsync(form.ToEntity());
+        }
+        catch (RegraDeNegocioException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return View(form);
         }
 
-        // GET: Produto/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
+        TempData["Sucesso"] = "Produto atualizado com sucesso.";
+        return RedirectToAction(nameof(Index));
+    }
 
-            var produto = await _context.Produto
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (produto == null)
-            {
-                return NotFound();
-            }
+    // GET: /Produto/Delete/5  (tela de confirmação)
+    public async Task<IActionResult> Delete(int id)
+    {
+        var produto = await _service.ObterPorIdAsync(id);
+        if (produto is null)
+            return NotFound();
 
-            return View(produto);
-        }
+        return View(produto.ToViewModel());
+    }
 
-        // GET: Produto/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
+    // POST: /Produto/Delete/5
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        await _service.ExcluirAsync(id);
 
-        // POST: Produto/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Nome,Valor,Id,Ativo,CriadoEm,AtualizadoEm")] Produto produto)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(produto);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(produto);
-        }
-
-        // GET: Produto/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var produto = await _context.Produto.FindAsync(id);
-            if (produto == null)
-            {
-                return NotFound();
-            }
-            return View(produto);
-        }
-
-        // POST: Produto/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Nome,Valor,Id,Ativo,CriadoEm,AtualizadoEm")] Produto produto)
-        {
-            if (id != produto.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(produto);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!ProdutoExists(produto.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(produto);
-        }
-
-        // GET: Produto/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var produto = await _context.Produto
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (produto == null)
-            {
-                return NotFound();
-            }
-
-            return View(produto);
-        }
-
-        // POST: Produto/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var produto = await _context.Produto.FindAsync(id);
-            if (produto != null)
-            {
-                _context.Produto.Remove(produto);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        private bool ProdutoExists(int id)
-        {
-            return _context.Produto.Any(e => e.Id == id);
-        }
+        TempData["Sucesso"] = "Produto excluído com sucesso.";
+        return RedirectToAction(nameof(Index));
     }
 }

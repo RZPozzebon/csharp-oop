@@ -1,65 +1,54 @@
-@model IEnumerable<PetShopRods.Domain.Entities.Produto>
+@model IEnumerable<ProdutoViewModel>
 
-@section Styles {
-    <link rel="stylesheet" href="~/css/produto.css">
-}
 @{
     ViewData["Title"] = "Produtos";
 }
 
-<h1>Cadastro de Produtos</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/produto.css">
+}
+
+<h1>Produtos</h1>
 
 <p class="btn-adicionar">
-    <a class="btn btn-primary" asp-action="Create">+ Novo</a>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Novo produto</a>
 </p>
-<div class="border rounded-3 overflow-auto">
-    <table class="table table-striped mb-0">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.Nome)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Valor)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Ativo)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.CriadoEm)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.AtualizadoEm)
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhum produto cadastrado ainda.</div>
+}
+else
+{
+    <div class="border rounded-3 overflow-auto">
+        <table class="table table-striped mb-0">
+            <thead>
                 <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Nome)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Valor)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Ativo)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CriadoEm)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.AtualizadoEm)
-                    </td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    </td>
+                    <th>Nome</th>
+                    <th>Valor</th>
+                    <th>Situação</th>
+                    <th>Criado em</th>
+                    <th>Atualizado em</th>
+                    <th></th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Nome</td>
+                        <td>@item.ValorFormatado</td>
+                        <td>@item.Situacao</td>
+                        <td>@item.CriadoEmFormatado</td>
+                        <td>@item.AtualizadoEmFormatado</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Detalhes</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,12 +1,12 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PetShopRods.Domain.Entities;
 
+/// <summary>
+/// Produto vendido no pet shop.
+/// A entidade guarda só os dados. Regras de negócio ficam no ProdutoService
+/// e detalhes de banco (tamanho da coluna, precisão) ficam no ProdutoMapping (projeto Data).
+/// </summary>
 public class Produto : EntidadeBase
 {
-    [StringLength(30, MinimumLength = 3, ErrorMessage = "Maximo permitido 30 e minimo 3")]
     public string Nome { get; set; } = string.Empty;
     public decimal Valor { get; set; }
-    // public int IdFormaPagamento { get; set; }
-    // public FormaPagamento FormaPagamento { get; set; } = null!;
 }

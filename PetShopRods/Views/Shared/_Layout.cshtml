@@ -54,6 +54,13 @@
             </a>
         </div>
         <main role="main" class="pb-3 conteudo">
+            @if (TempData["Sucesso"] is string mensagemSucesso)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @mensagemSucesso
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            }
             @RenderBody()
         </main>
     </div>

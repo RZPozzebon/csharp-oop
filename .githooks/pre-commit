@@ -1,0 +1,31 @@
+#!/bin/sh
+# Pre-commit: impede que segredos sejam commitados por engano.
+# Ativar (uma vez por clone):  git config core.hooksPath .githooks
+# Em caso de falso positivo, revise a linha; só como último recurso use: git commit --no-verify
+
+status=0
+
+# 1) Arquivos que nunca devem ser versionados
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$f" in
+    appsettings.json|*/appsettings.json|secrets.json|*/secrets.json|.env|*/.env|*.pfx|*.key)
+      echo "BLOQUEADO: '$f' não pode ser versionado (pode conter segredos)."
+      status=1
+      ;;
+  esac
+done
+
+# 2) Conteúdo adicionado que parece senha ou chave (placeholders são permitidos)
+suspeitas=$(git diff --cached -U0 --no-color \
+  | grep -E '^\+' | grep -v '^+++' \
+  | grep -iE '(password|pwd)[[:space:]]*[=:][[:space:]]*"?[^;" ]+|BEGIN [A-Z ]*PRIVATE KEY|Account[K]ey=' \
+  | grep -viE 'SUA_SENHA|NOVA_SENHA|SENHA_AQUI|\*\*\*|<[^>]+>|\$\{|%[A-Z_]+%' )
+
+if [ -n "$suspeitas" ]; then
+  echo "BLOQUEADO: encontrei algo que parece senha/chave no que será commitado:"
+  echo "$suspeitas" | sed -E 's/((password|pwd)[[:space:]]*[=:][[:space:]]*"?)[^;" ]+/\1***/I' | sed 's/^/   /'
+  echo "Mova o valor para User Secrets / variável de ambiente (veja docs/configuracao-e-segredos.md)."
+  status=1
+fi
+
+exit $status
